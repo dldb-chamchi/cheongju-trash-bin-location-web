@@ -2,18 +2,15 @@
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>청주시 쓰레기통 지도</title>
 
-    <!-- ✅ Kakao Maps SDK 추가 (React는 여기서 절대 불러오지 않음) -->
     <script
       type="text/javascript"
-      src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=e9059b1db848064c627a3beff1b87578&libraries=services,clusterer"
+      src="//dapi.kakao.com/v2/maps/sdk.js?appkey=e9059b1db848064c627a3beff1b87578&libraries=services,clusterer&autoload=false"
     ></script>
   </head>
   <body>
-    <noscript>이 앱을 실행하려면 자바스크립트가 필요합니다.</noscript>
     <div id="root"></div>
   </body>
 </html>
