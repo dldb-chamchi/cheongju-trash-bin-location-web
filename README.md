@@ -16,6 +16,12 @@
 - 카카오맵 길찾기 연결
 - Expo 기반 모바일 앱에서 WebView로 웹 서비스 실행
 
+## 사용 화면
+
+![쓰레기통 선택](trash-app/assets/select.png)
+![가까운 쓰레기통](trash-app/assets/close.png)
+![카카오맵 연동](trash-app/assets/kakaomap.png)
+
 ## 사용 기술
 
 ### Web
