@@ -1,46 +1,117 @@
-# Getting Started with Create React App
+# 청주시 쓰레기통 지도
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+청주시 내 쓰레기통 위치를 지도에서 확인하고, 현재 위치 기준으로 가장 가까운 쓰레기통을 찾을 수 있는 웹/모바일 프로젝트입니다.
 
-## Available Scripts
+## 프로젝트 소개
 
-In the project directory, you can run:
+이 프로젝트는 청주시 쓰레기통 위치 데이터를 카카오맵 위에 표시하는 서비스입니다.
 
-### `npm start`
+사용자는 지도에서 쓰레기통 위치를 확인할 수 있고, 현재 위치 권한을 허용하면 가장 가까운 쓰레기통을 찾을 수 있습니다. 선택한 쓰레기통은 상세 주소와 유형을 확인할 수 있으며, 카카오맵 길찾기로 연결할 수 있습니다.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## 주요 기능
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- 청주시 쓰레기통 위치 지도 표시
+- 쓰레기통 상세 정보 확인
+- 현재 위치 기준 가장 가까운 쓰레기통 찾기
+- 카카오맵 길찾기 연결
+- Expo 기반 모바일 앱에서 WebView로 웹 서비스 실행
 
-### `npm test`
+## 사용 기술
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Web
 
-### `npm run build`
+- React
+- TypeScript
+- React Kakao Maps SDK
+- Axios
+- Create React App
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Mobile
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Expo
+- React Native
+- React Native WebView
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### API
 
-### `npm run eject`
+- `GET /api/trash-bins`
+- 기본 요청 주소: `http://localhost:8080/api/trash-bins`
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## 실행 방법
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 1. 웹 프로젝트 실행
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+npm install
+npm start
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+실행 후 브라우저에서 아래 주소로 접속합니다.
 
-## Learn More
+```bash
+http://localhost:3000
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 2. 백엔드 서버 실행
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+웹 앱은 아래 API에서 쓰레기통 데이터를 불러옵니다.
+
+```bash
+http://localhost:8080/api/trash-bins
+```
+
+따라서 웹 앱을 정상적으로 사용하려면 백엔드 서버가 먼저 실행되어 있어야 합니다.
+
+### 3. 모바일 앱 실행
+
+```bash
+cd trash-app
+npm install
+npm start
+```
+
+Expo가 실행되면 Android/iOS 기기 또는 에뮬레이터에서 앱을 실행할 수 있습니다.
+
+## 데이터 형식
+
+백엔드에서 받아오는 쓰레기통 데이터는 다음과 같은 형식을 사용합니다.
+
+```json
+[
+  {
+    "id": 1,
+    "roadAddress": "충청북도 청주시 ...",
+    "detailAddress": "상세 위치",
+    "trashType": "일반 쓰레기통",
+    "latitude": "36.642434",
+    "longitude": "127.489032"
+  }
+]
+```
+
+## 프로젝트 구조
+
+```bash
+.
+├── public/
+├── src/
+│   ├── App.tsx
+│   ├── index.tsx
+│   └── ...
+├── trash-app/
+│   ├── App.tsx
+│   ├── app.json
+│   └── package.json
+├── package.json
+└── README.md
+```
+
+## 환경 설정 참고
+
+카카오맵을 사용하기 위해 `public/index.html`에 카카오맵 SDK가 등록되어 있습니다.
+
+```html
+<script src="//dapi.kakao.com/v2/maps/sdk.js?appkey=카카오맵_APP_KEY&libraries=services,clusterer&autoload=false"></script>
+```
+
+실제 배포 시에는 카카오 개발자 콘솔에서 도메인을 등록하고, API 키를 안전하게 관리하는 것이 좋습니다.
